@@ -7,9 +7,9 @@ class Employee
     public:
         std::string name;
         std::string position;
-        unsigned int age;
+        int age;
         
-        Employee(std::string name = "", std::string position = "", unsigned int age = 0);
+        Employee(std::string name = "", std::string position = "", int age = 0);
 };
 
 std::ostream& operator<<(std::ostream& os, const Employee& e);

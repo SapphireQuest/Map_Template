@@ -125,4 +125,9 @@ class Map
             }
             return &(entries[keyIndex].value);
         }
+
+        int getSize() const
+        {
+            return size;
+        }
 };

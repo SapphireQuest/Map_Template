@@ -1,6 +1,6 @@
 #include "Employee.h"
 
-Employee::Employee(std::string name, std::string position, unsigned int age)
+Employee::Employee(std::string name, std::string position, int age)
 {
     this->name = name;
     this->position = position;

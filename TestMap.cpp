@@ -1,14 +1,21 @@
 #include "Employee.h"													// Defines class Employee
 #include "Map.h"														// Defines template Map<Key, Value>
+#include "Book.h"
 #include <iostream>
+#include <string>
 
 typedef unsigned int ID; 												// Identification number of employee
 typedef Map<ID, Employee> Database; 									// Database of employees
 
 using namespace std;
 
+typedef Map<string, Book> Library;
+
 void addEmployees(Database& database);
 void modifyEmployees(Database& database);
+void testDuplicateKey(Database& database);
+void testMissingKey(Database& database);
+void testLibrary();
 
 int main() {
 	Database database;
@@ -24,6 +31,11 @@ int main() {
 	database = newDatabase;												// Update original database
 
 	cout << "Database after the assignment:" << endl << database << endl;
+
+	testDuplicateKey(database);
+	testMissingKey(database);
+
+	testLibrary();
 };
 
 void addEmployees(Database& database) {
@@ -40,4 +52,50 @@ void modifyEmployees(Database& database) {
 	
 	employeePtr = database.find(761028073);								// Find employee using its ID
 	employeePtr->age = 29;												// Modify the age of employee
+}
+
+
+void testDuplicateKey(Database& database) 
+{
+	cout << endl << "---Test Duplicate Key---" << endl;
+	int sizeBefore = database.getSize();
+	database.add(761028073, Employee("Marek Zielinski", "driver", 37));
+
+	cout << "Duplicate key test:" << endl << database;
+	cout << "Size before: " << sizeBefore << ", after: " << database.getSize() << endl << endl;
+}
+
+
+void testMissingKey(Database& database) 
+{
+	cout << "---Test Missing Key---" << endl;
+	Employee* employeePtr = database.find(100);	
+	if(employeePtr == nullptr)
+	{
+		cout << "TestMissingKey passed" << endl;
+	}
+	else
+	{
+		cout << "TestMissingKey failedd" << endl;
+	}
+	cout << endl;
+}
+
+
+void testLibrary() 
+{
+	cout << "---Library test---" << endl;
+	Library library;
+	library.add("Lalka", Book("Boleslaw Prus", "novel", 680));
+	library.add("Harry Potter", Book("J. K. Rowling", "fantasy", 240));
+	library.add("Lalka", Book("Boleslaw Prus", "novel", 700));
+
+	Book* bookPtr = library.find("Harry Potter");
+	if (bookPtr != nullptr)
+		bookPtr->borrowed = true;
+
+	if (library.find("Hobbit") == nullptr)
+		cout << "Book \"Hobbit\" not found" << endl;
+
+	cout << "Library:" << endl << library << endl;
 }
