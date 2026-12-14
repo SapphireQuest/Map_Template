@@ -86,10 +86,12 @@ void testMissingKey(Database& database)
 void testConstFind(const Database& database)
 {
 	cout << "---Test Const Find---" << endl;
-    const Employee* e = database.find(761028073);
-    if(e != nullptr)
-        cout << "Const find: " << *e << endl;
-    // e->age = 50;
+	const Employee* e = database.find(761028073);
+	if(e != nullptr)
+	{
+		cout << "Const find: " << *e << endl;
+	}   	
+	// e->age = 50;
 	cout << endl;
 }
 
