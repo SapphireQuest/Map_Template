@@ -126,6 +126,16 @@ class Map
             return &(entries[keyIndex].value);
         }
 
+        const V* find(const K& key) const
+        {
+            int keyIndex = findKey(key);
+            if(keyIndex == -1)
+            {
+                return nullptr;
+            }
+            return &(entries[keyIndex].value);
+        }
+
         int getSize() const
         {
             return size;

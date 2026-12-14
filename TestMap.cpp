@@ -15,6 +15,7 @@ void addEmployees(Database& database);
 void modifyEmployees(Database& database);
 void testDuplicateKey(Database& database);
 void testMissingKey(Database& database);
+void testConstFind(const Database& database);
 void testLibrary();
 
 int main() {
@@ -34,6 +35,7 @@ int main() {
 
 	testDuplicateKey(database);
 	testMissingKey(database);
+	testConstFind(database);
 
 	testLibrary();
 };
@@ -78,6 +80,16 @@ void testMissingKey(Database& database)
 	{
 		cout << "TestMissingKey failedd" << endl;
 	}
+	cout << endl;
+}
+
+void testConstFind(const Database& database)
+{
+	cout << "---Test Const Find---" << endl;
+    const Employee* e = database.find(761028073);
+    if(e != nullptr)
+        cout << "Const find: " << *e << endl;
+    // e->age = 50;
 	cout << endl;
 }
 
